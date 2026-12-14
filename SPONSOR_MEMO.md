@@ -1,44 +1,49 @@
-# Sponsor Memo — Invest, Maintain, or Sunset
+# Sponsor Memo: SnapSet
 
-Keep the finished memo to **one page**. Publish it here, link it from your Product Page, and submit in Icerynk.
+**From:** Marisa Nogueira · **Decision: Continue**
+**Live app:** https://noguem05-snapset.onrender.com · **Product Page:** https://building-with-ai-f26.github.io/noguem05-snapset/
 
-**Due:** Monday, Dec 14, 2026 at noon, New York time  
-**Product:** [Project Name] ([Live URL](#))  
-**Builder:** [Your Name]
+## The decision
 
----
+I'm continuing SnapSet. At the very least, I'll keep using it myself, because it's genuinely useful at the gym. I'm already sharing it with friends and relatives to test. It may stay a pet project, and that's fine. It's also a real UX experiment for me. Getting testers during November and December (Thanksgiving, finals, the holidays) was hard. I want more time to test, collect feedback from a broader group, and refine it based on what they tell me.
 
-## 1. Executive Call: `[INVEST / MAINTAIN / SUNSET]`
-*In 2–3 sentences, state your recommendation to a sponsor and the primary evidence behind your call.*
+## What I realistically need
 
----
+**Not more "AI."** The only AI part of SnapSet is one step: photo in, machine name out. Everything else (logging sets, "last time," personal bests, REWIND history, the CSV download) is plain code I can keep building with Claude Code. The AI part already works. My evals went from 7% to 63% to 96% passing (18 real gym photos × 3 runs), with zero confidently wrong answers on GPT-6.1 Terra.
 
-## 2. Real Usage & Evidence
-*Who actually used the product (outside of you), what job did they use it for, and what happened?*
+**What I do need:**
+1. **More testers and more time.** I'm starting with a realistic goal: **5–10 regular users** over the next 3 months, beginning with the friends and relatives already testing it and friends from my jiu-jitsu gym. Once that group is using it steadily, I'll try to grow through online fitness forums and communities, and use what I learn there to decide whether it's worth building for a bigger audience.
+2. **Photos from other gyms.** SnapSet was tuned on the 32 machines at my gym. Different brands and layouts will break it in new ways, so I need new eval photos before I trust it elsewhere.
+3. **A way to hear from users.** A short in-app feedback link, plus the PostHog tracking I already have.
 
-- **Users & sessions (with PostHog evidence):** 
-- **What worked in their hands:** 
-- **Where they got stuck or what broke:** 
+## Fixed costs (paid no matter how many people use it), for 3 months
 
----
+| Item | Per month | 3 months |
+|---|---|---|
+| Claude subscription (to keep building) | ~$20 | ~$60 |
+| Hosting: Render paid tier (so the app doesn't "sleep" and load slowly) | ~$7 | ~$21 |
+| Database (Supabase) and analytics (PostHog), free tiers | $0 | $0 |
+| Domain name (optional) | ~$1 | ~$12/year |
+| **Total** | **~$28** | **~$93** |
 
-## 3. Total Cost of Ownership (TCO) & Unit Economics
-*Total what it actually cost to build and run over the 6-week sprint.*
+## Variable costs (per user)
 
-| Cost Category | Actual Spend | Notes |
-| :--- | :--- | :--- |
-| **Coding Agent / Build Tokens** | `$` | |
-| **Runtime Inference / API Calls** | `$` | Avg `$___` per user task |
-| **Hosting & Infrastructure** | `$` | |
-| **Builder Hours** | `___ hrs` | |
-| **Total Sprint Cost** | **`$___` + `___ hrs`** | |
+I'm pricing the model my evals say is good enough: **GPT-6.1 Terra through OpenRouter**, not DeepSeek, which only passed 63% and was confidently wrong 3 times.
 
----
+- **One photo:** ≈ $0.0016 (about a sixth of a cent)
+- **One workout** (~6 machines): ≈ $0.01
+- **One active user per month** (3 workouts a week): ≈ $0.13
+- **My 5–10 user goal:** ≈ $0.65–$1.30 per month
+- **If it grew to 100 active users:** ≈ $13 per month
 
-## 4. What Broke (and How You Recovered)
-*Name the most important failure modes—deterministic bugs, model hallucinations, latency, security/ops issues—and what your tests/evals caught (or missed).*
+My whole build so far cost about $0.71 in AI calls. A $10 spending cap, server-side keys, and rate limits keep a surprise bill from happening.
 
----
+## Domain expertise
 
-## 5. Risks & Next 30 Days
-*If we **Invest** or **Maintain**, what are the top operational, security, or cost risks, and what is the concrete 30-day plan? If we **Sunset**, what did we learn and what should be archived?*
+I already have a strong source. My boyfriend is a **certified personal trainer, certified strength and conditioning coach, and certified athletic trainer**, and he has volunteered (willingly or not) to review SnapSet. We'll work on it together over the holiday break. He'll check that machine names and exercise info are accurate across different brands, and tell me what serious lifters actually want tracked.
+
+## Stakeholder help
+
+A big chain like Planet Fitness isn't realistic, since decisions there go through corporate. Two better places to start:
+1. **My jiu-jitsu community.** My friends there are fitness enthusiasts, so I'll ask them to try SnapSet and give me feedback.
+2. **A local, independent gym.** An owner who makes their own decisions might put a QR code on the machines ("Snap this machine to log your sets") and offer SnapSet as a member perk. Help getting an introduction to a local gym owner would be the most useful support.
